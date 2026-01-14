@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}PDF Compressor Online – DocuLab{% endblock %}
+
+{% block description %}
+Compress PDF files online with DocuLab’s AI-powered PDF compressor. Reduce file size without losing quality. Fast, secure, and easy to use.
+{% endblock %}
+
+{% block content %}
+
+<style>
+/* Layout */
+.tool-page {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 30px;
+}
+
+/* Hero */
+.tool-hero {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 40px 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.tool-hero h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.tool-hero p {
+    color: #555;
+    font-size: 16px;
+}
+
+/* Upload Box */
+.upload-box {
+    border: 2px dashed #aaa;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 20px;
+    min-height: 160px; /* Prevents CLS */
+}
+
+/* Buttons */
+.primary-btn {
+    margin-top: 20px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #635BFF;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.download-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 12px 22px;
+    background: #0CAF60;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* Sections */
+.tool-section {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.tool-section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+</style>
+
+<main class="tool-page">
+
+    <!-- HERO SECTION (SEO + LCP) -->
+    <section class="tool-hero">
+        <h1>PDF Compressor Online</h1>
+        <p>
+            Compress your PDF files instantly using <strong>DocuLab</strong>. Reduce file size without losing quality using our AI-powered compression engine.
+        </p>
+    </section>
+
+    <!-- UPLOAD SECTION -->
+    <section class="tool-section" aria-labelledby="upload-pdf">
+        <h2 id="upload-pdf">Upload Your PDF</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="upload-box">
+                <input type="file"
+                       name="pdf_file"
+                       accept="application/pdf"
+                       required
+                       style="width:100%;padding:10px;">
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Compress PDF
+            </button>
+        </form>
+
+        {% if download_url %}
+            <div style="margin-top:25px;text-align:center;">
+                <h3>Compression Complete</h3>
+
+                <a href="{{ download_url }}"
+                   download="compressed.pdf"
+                   class="download-btn">
+                   Download Compressed PDF
+                </a>
+            </div>
+        {% endif %}
+    </section>
+
+    <!-- FEATURES -->
+    <section class="tool-section" aria-labelledby="features">
+        <h2 id="features">Why Use DocuLab’s PDF Compressor?</h2>
+        <ul>
+            <li>AI-powered PDF compression</li>
+            <li>Maintain original document quality</li>
+            <li>Fast and secure processing</li>
+            <li>No software installation required</li>
+            <li>Works on all devices</li>
+        </ul>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="tool-section" aria-labelledby="how-it-works">
+        <h2 id="how-it-works">How It Works</h2>
+        <ol>
+            <li>Upload your PDF file</li>
+            <li>DocuLab compresses it using AI algorithms</li>
+            <li>Download your optimized PDF instantly</li>
+        </ol>
+    </section>
+
+    <!-- FAQ (SEO CONTENT) -->
+    <section class="tool-section" aria-labelledby="faq">
+        <h2 id="faq">Frequently Asked Questions</h2>
+
+        <h3>Is DocuLab’s PDF Compressor free?</h3>
+        <p>Yes, you can compress PDFs for free with daily usage limits. Premium users get unlimited access.</p>
+
+        <h3>Will my PDF lose quality?</h3>
+        <p>No. DocuLab uses smart compression techniques to reduce file size while maintaining visual and text quality.</p>
+
+        <h3>Is my file secure?</h3>
+        <p>Yes. Your files are processed securely and automatically removed after completion.</p>
+    </section>
+
+    <!-- INTERNAL LINKS -->
+    <section class="tool-section" aria-labelledby="related-tools">
+        <h2 id="related-tools">Related Tools</h2>
+        <ul>
+            <li><a href="/merge-pdf/">Merge PDF</a></li>
+            <li><a href="/split-pdf/">Split PDF</a></li>
+            <li><a href="/ocr-pdf/">OCR PDF</a></li>
+        </ul>
+    </section>
+
+</main>
+
+<!-- SCHEMA MARKUP FOR SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "DocuLab PDF Compressor",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "Compress PDF files online with DocuLab’s AI-powered PDF compressor. Reduce file size without losing quality.",
+  "url": "{{ request.build_absolute_uri }}"
+}
+</script>
+
+{% endblock %}

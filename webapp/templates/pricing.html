@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-wrap">
+
+    <!-- ================= PRICING HEADER ================= -->
+    <section style="max-width:1200px;margin:60px auto 40px;padding:0 20px;">
+        <h1 style="font-size:42px;font-weight:700;margin-bottom:10px;">
+            Simple, Transparent Pricing
+        </h1>
+        <p style="font-size:18px;color:var(--text-light);">
+            Start free. Upgrade only when you need more.
+        </p>
+    </section>
+
+    <!-- ================= PRICING GRID ================= -->
+    <section style="max-width:1200px;margin:0 auto 80px;padding:0 20px;">
+        <div style="
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:32px;
+        ">
+
+            {% for plan in plans %}
+            <div class="pricing-card {% if plan.is_popular %}featured{% endif %}">
+
+                <h3>{{ plan.name }}</h3>
+
+                <div class="price">
+                    {% if plan.price_monthly == 0 %}
+                        $0
+                    {% else %}
+                        ${{ plan.price_monthly }}/month
+                    {% endif %}
+                </div>
+
+                <ul>
+                    <li>
+                        ✔ AI Usage:
+                        {% if plan.ai_generations == -1 %}
+                            Unlimited
+                        {% else %}
+                            {{ plan.ai_generations }}
+                        {% endif %}
+                    </li>
+
+                    <li>
+                        ✔ Clients:
+                        {% if plan.clients_limit == -1 %}
+                            Unlimited
+                        {% else %}
+                            {{ plan.clients_limit }}
+                        {% endif %}
+                    </li>
+
+                    <li>✔ Storage: {{ plan.storage_gb }} GB</li>
+                </ul>
+
+                <!-- ================= CTA BUTTON ================= -->
+                {% if user.is_authenticated %}
+                    <a href="{% url 'upgrade_plan' plan.slug %}"
+                       class="{% if plan.is_popular %}btn-primary{% else %}btn-outline{% endif %}">
+                        {% if subscription and subscription.plan.slug == plan.slug %}
+                            Current Plan
+                        {% else %}
+                            Upgrade
+                        {% endif %}
+                    </a>
+                {% else %}
+                    <a href="/login/" class="btn-outline">
+                        Get Started
+                    </a>
+                {% endif %}
+
+            </div>
+            {% endfor %}
+
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Split PDF Online – DocuLab{% endblock %}
+
+{% block description %}
+Split PDF files into separate pages or ranges using DocuLab’s secure and fast PDF splitter. Extract pages from PDFs online in seconds.
+{% endblock %}
+
+{% block content %}
+
+<style>
+.tool-page {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 30px;
+}
+
+/* Hero */
+.tool-hero {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 40px 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.tool-hero h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.tool-hero p {
+    color: #555;
+    font-size: 16px;
+}
+
+/* Upload */
+.upload-box {
+    border: 2px dashed #aaa;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 20px;
+    min-height: 180px; /* CLS protection */
+}
+
+/* Buttons */
+.primary-btn {
+    margin-top: 20px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #635BFF;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.download-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 12px 22px;
+    background: #0CAF60;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* Sections */
+.tool-section {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.tool-section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+</style>
+
+<main class="tool-page">
+
+    <!-- HERO -->
+    <section class="tool-hero">
+        <h1>Split PDF Online</h1>
+        <p>
+            Extract pages or split large PDF files using <strong>DocuLab</strong>. Our AI-powered PDF splitter helps you separate documents instantly.
+        </p>
+    </section>
+
+    <!-- UPLOAD -->
+    <section class="tool-section" aria-labelledby="upload-split">
+        <h2 id="upload-split">Upload Your PDF File</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="upload-box">
+                <input type="file"
+                       name="pdf_file"
+                       accept="application/pdf"
+                       required
+                       style="width:100%;padding:10px;">
+                <p class="text-muted mt-2 mb-0">Select a PDF file to split into separate pages.</p>
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Split PDF
+            </button>
+        </form>
+
+        {% if download_url %}
+            <div style="margin-top:25px;text-align:center;">
+                <h3>Splitting Complete</h3>
+
+                <a href="{{ download_url }}"
+                   download="split-pages.zip"
+                   class="download-btn">
+                   Download Split Files
+                </a>
+            </div>
+        {% endif %}
+    </section>
+
+    <!-- FEATURES -->
+    <section class="tool-section" aria-labelledby="features">
+        <h2 id="features">Why Use DocuLab’s PDF Splitter?</h2>
+        <ul>
+            <li>Extract pages from PDF files quickly</li>
+            <li>Split by page ranges or individual pages</li>
+            <li>Secure file processing</li>
+            <li>No software required</li>
+            <li>Works on any device</li>
+        </ul>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="tool-section" aria-labelledby="how-it-works">
+        <h2 id="how-it-works">How It Works</h2>
+        <ol>
+            <li>Upload your PDF document</li>
+            <li>DocuLab splits it into separate files</li>
+            <li>Download your extracted pages instantly</li>
+        </ol>
+    </section>
+
+    <!-- FAQ -->
+    <section class="tool-section" aria-labelledby="faq">
+        <h2 id="faq">Frequently Asked Questions</h2>
+
+        <h3>Is DocuLab’s PDF Splitter free?</h3>
+        <p>Yes, free users can split PDFs within daily usage limits. Premium users get unlimited access.</p>
+
+        <h3>Can I extract specific pages?</h3>
+        <p>Yes, DocuLab allows you to split PDFs by page ranges or individual pages.</p>
+
+        <h3>Are my files secure?</h3>
+        <p>Absolutely. Files are processed securely and deleted automatically after use.</p>
+    </section>
+
+    <!-- INTERNAL LINKS -->
+    <section class="tool-section" aria-labelledby="related-tools">
+        <h2 id="related-tools">Related Tools</h2>
+        <ul>
+            <li><a href="/pdf-compressor/">PDF Compressor</a></li>
+            <li><a href="/merge-pdf/">Merge PDF</a></li>
+            <li><a href="/ocr-pdf/">OCR PDF</a></li>
+        </ul>
+    </section>
+
+</main>
+
+<!-- SCHEMA MARKUP -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "DocuLab PDF Splitter",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "Split PDF files online using DocuLab’s secure and fast PDF splitter.",
+  "url": "{{ request.build_absolute_uri }}"
+}
+</script>
+
+{% endblock %}

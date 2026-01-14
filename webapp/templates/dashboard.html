@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+{% load static %}
+{% load socialaccount %}
+
+{% block title %}DocuLab – AI Document Tools{% endblock %}
+
+{% block description %}
+DocuLab is an all-in-one platform for PDF, OCR, image, and AI document tools. Compress, merge, split, convert, and automate documents online—fast and secure.
+{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+<style>
+/* Page */
+body{ background:#f5f7fb; }
+
+/* Containers */
+.home-page{ max-width:1200px; margin:0 auto; padding:32px 16px; }
+
+/* HERO (LCP-optimized: text-first, no heavy images) */
+.hero{
+    background:#ffffff;
+    border-radius:18px;
+    padding:48px 36px;
+    box-shadow:0 12px 28px rgba(0,0,0,0.06);
+    margin-bottom:32px;
+}
+.hero h1{
+    font-size:40px;
+    font-weight:800;
+    line-height:1.2;
+    margin-bottom:10px;
+}
+.hero p{
+    font-size:16px;
+    color:#555;
+    max-width:780px;
+}
+.hero-actions{ display:flex; gap:12px; flex-wrap:wrap; margin-top:16px; }
+
+/* Search */
+.search-input{
+    border-radius:50px;
+    height:50px;
+    padding-left:20px;
+    border:1px solid #ddd;
+}
+
+/* Sections */
+.section{
+    background:#ffffff;
+    border-radius:18px;
+    padding:28px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.05);
+    margin-bottom:28px;
+}
+.section h2{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:14px;
+}
+
+/* Tool Cards (CLS-safe) */
+.tool-card{
+    border-radius:14px;
+    padding:18px;
+    border:1px solid #eee;
+    background:white;
+    transition:transform .15s, box-shadow .15s, border-color .15s;
+    height:100%;
+    min-height:160px; /* prevents layout shift */
+}
+.tool-card:hover{
+    border-color:#4F46E5;
+    transform:translateY(-2px);
+    box-shadow:0 12px 25px rgba(0,0,0,0.06);
+}
+.tool-icon{
+    width:48px;
+    height:48px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+}
+.tool-title{
+    font-size:18px;
+    font-weight:700;
+}
+
+/* Badges / States */
+.locked{ opacity:.55; position:relative; }
+.locked::after{
+    content:"Premium Only";
+    background:#4F46E5;
+    color:#fff;
+    padding:4px 10px;
+    border-radius:999px;
+    font-size:12px;
+    position:absolute;
+    top:10px; right:10px;
+}
+.usage{
+    font-size:14px; padding:8px 14px; border-radius:999px;
+    background:#eef2ff; color:#4F46E5; font-weight:600;
+}
+
+/* Feature grid */
+.features{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.feature{
+    border:1px solid #eee; border-radius:14px; padding:16px; background:#fff;
+}
+@media (max-width: 992px){
+    .features{ grid-template-columns:1fr; }
+    .hero h1{ font-size:32px; }
+}
+</style>
+
+<main class="home-page" id="home">
+
+    <!-- HERO / VALUE PROPOSITION -->
+    <section class="hero" aria-labelledby="home-hero">
+        <h1 id="home-hero">DocuLab: AI Document Tools, All in One Place</h1>
+        <p>
+            Compress, merge, split, convert, and automate your documents with DocuLab’s fast, secure,
+            and AI-powered tools for PDFs, images, and text.
+        </p>
+
+        <div class="hero-actions">
+            {% if user.is_authenticated %}
+                <span class="badge bg-success">{{ plan_name }}</span>
+                {% if remaining_uses is not None %}
+                    <span class="usage">Remaining Uses Today: {{ remaining_uses }}</span>
+                {% endif %}
+            {% else %}
+                <a href="{% url 'signup' %}" class="btn btn-primary">Get Started Free</a>
+                <a href="{% url 'login' %}" class="btn btn-outline-secondary">Log In</a>
+            {% endif %}
+        </div>
+
+        <!-- Search (INP-safe, no JS) -->
+        <div class="mt-4">
+            <input class="form-control search-input" placeholder="Search tools (e.g., compress pdf, merge pdf)..." aria-label="Search DocuLab tools">
+        </div>
+    </section>
+
+    <!-- TRUST / FEATURES -->
+    <section class="section" aria-labelledby="why-doculab">
+        <h2 id="why-doculab">Why Choose DocuLab?</h2>
+        <div class="features">
+            <div class="feature">
+                <strong>AI-Powered</strong>
+                <p class="mb-0 text-muted">Smart algorithms for better quality and faster results.</p>
+            </div>
+            <div class="feature">
+                <strong>Secure</strong>
+                <p class="mb-0 text-muted">Files processed safely and removed automatically.</p>
+            </div>
+            <div class="feature">
+                <strong>Fast & Simple</strong>
+                <p class="mb-0 text-muted">No software. Works on any device.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PDF TOOLS -->
+    <section class="section" aria-labelledby="pdf-tools">
+        <h2 id="pdf-tools">📄 PDF Tools</h2>
+        <div class="row">
+            {% for t in pdf_tools %}
+            <div class="col-md-4 mb-3">
+                {% if user.is_authenticated %}
+                    <a href="{{ t.url }}" class="text-decoration-none text-dark">
+                {% else %}
+                    <a href="{% url 'login' %}" class="text-decoration-none text-dark">
+                {% endif %}
+                        <article class="tool-card">
+                            <div class="tool-icon">📄</div>
+                            <h3 class="tool-title">{{ t.title }}</h3>
+                            <p class="text-muted mb-0">{{ t.desc }}</p>
+                        </article>
+                    </a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- IMAGE TOOLS -->
+    <section class="section" aria-labelledby="image-tools">
+        <h2 id="image-tools">🖼️ Image Tools</h2>
+        <div class="row">
+            {% for t in image_tools %}
+            <div class="col-md-4 mb-3">
+                {% if user.is_authenticated %}
+                    <a href="{{ t.url }}" class="text-decoration-none text-dark">
+                {% else %}
+                    <a href="{% url 'login' %}" class="text-decoration-none text-dark">
+                {% endif %}
+                        <article class="tool-card">
+                            <div class="tool-icon">🖼️</div>
+                            <h3 class="tool-title">{{ t.title }}</h3>
+                            <p class="text-muted mb-0">{{ t.desc }}</p>
+                        </article>
+                    </a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- AI TOOLS -->
+    <section class="section" aria-labelledby="ai-tools">
+        <h2 id="ai-tools">🤖 AI Tools</h2>
+        <div class="row">
+            {% for t in ai_tools %}
+            <div class="col-md-4 mb-3">
+                {% if user.is_authenticated %}
+                    <a href="{{ t.url }}" class="text-decoration-none text-dark">
+                        <article class="tool-card {% if not subscription or not subscription.plan.is_premium %}locked{% endif %}">
+                {% else %}
+                    <a href="{% url 'login' %}" class="text-decoration-none text-dark">
+                        <article class="tool-card locked">
+                {% endif %}
+                            <div class="tool-icon">🤖</div>
+                            <h3 class="tool-title">{{ t.title }}</h3>
+                            <p class="text-muted mb-0">{{ t.desc }}</p>
+                        </article>
+                    </a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- UTILITY TOOLS -->
+    <section class="section" aria-labelledby="utility-tools">
+        <h2 id="utility-tools">🛠️ Utility Tools</h2>
+        <div class="row">
+            {% for t in utility_tools %}
+            <div class="col-md-4 mb-3">
+                {% if user.is_authenticated %}
+                    <a href="{{ t.url }}" class="text-decoration-none text-dark">
+                {% else %}
+                    <a href="{% url 'login' %}" class="text-decoration-none text-dark">
+                {% endif %}
+                        <article class="tool-card">
+                            <div class="tool-icon">🛠️</div>
+                            <h3 class="tool-title">{{ t.title }}</h3>
+                            <p class="text-muted mb-0">{{ t.desc }}</p>
+                        </article>
+                    </a>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- SEO INTERNAL LINKS -->
+    <section class="section" aria-labelledby="popular-tools">
+        <h2 id="popular-tools">Popular Tools</h2>
+        <ul class="mb-0">
+            <li><a href="/pdf-compressor/">PDF Compressor</a></li>
+            <li><a href="/merge-pdf/">Merge PDF</a></li>
+            <li><a href="/split-pdf/">Split PDF</a></li>
+            <li><a href="/ocr-pdf/">OCR PDF</a></li>
+        </ul>
+    </section>
+</main>
+
+
+<!-- Structured Data: Organization + Software Application -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ request.build_absolute_uri }}#organization",
+      "name": "DocuLab",
+      "url": "{{ request.build_absolute_uri }}",
+      "logo": "{{ request.build_absolute_uri }}static/image/logo.png",
+      "sameAs": [
+        "https://www.facebook.com/yourpage",
+        "https://www.twitter.com/yourhandle",
+        "https://www.linkedin.com/company/yourcompany"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "{{ request.build_absolute_uri }}#software",
+      "name": "DocuLab",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "DocuLab is an all-in-one AI document tool for compressing, merging, splitting, converting PDFs, performing OCR, and automating document workflows online.",
+      "url": "{{ request.build_absolute_uri }}",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@id": "{{ request.build_absolute_uri }}#organization"
+      }
+    }
+  ]
+}
+</script>
+
+{% endblock %}

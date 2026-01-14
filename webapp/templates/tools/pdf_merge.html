@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Merge PDF Online – DocuLab{% endblock %}
+
+{% block description %}
+Merge multiple PDF files into one document with DocuLab’s fast and secure PDF merger. Combine PDFs online in seconds for free.
+{% endblock %}
+
+{% block content %}
+
+<style>
+.tool-page {
+    max-width: 900px;
+    margin: 60px auto;
+    padding: 30px;
+}
+
+/* Hero */
+.tool-hero {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 40px 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.tool-hero h1 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.tool-hero p {
+    color: #555;
+    font-size: 16px;
+}
+
+/* Upload */
+.upload-box {
+    border: 2px dashed #aaa;
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 20px;
+    min-height: 180px; /* CLS protection */
+}
+
+/* Buttons */
+.primary-btn {
+    margin-top: 20px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #635BFF;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.download-btn {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 12px 22px;
+    background: #0CAF60;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+/* Sections */
+.tool-section {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.tool-section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+</style>
+
+<main class="tool-page">
+
+    <!-- HERO -->
+    <section class="tool-hero">
+        <h1>Merge PDF Online</h1>
+        <p>
+            Combine multiple PDF files into one document using <strong>DocuLab</strong>. Our secure and fast PDF merger lets you merge PDFs in seconds.
+        </p>
+    </section>
+
+    <!-- UPLOAD -->
+    <section class="tool-section" aria-labelledby="upload-merge">
+        <h2 id="upload-merge">Upload Your PDF Files</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="upload-box">
+                <input type="file"
+                       name="pdf_files"
+                       accept="application/pdf"
+                       multiple
+                       required
+                       style="width:100%;padding:10px;">
+                <p class="text-muted mt-2 mb-0">Select two or more PDF files to merge.</p>
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Merge PDFs
+            </button>
+        </form>
+
+        {% if download_url %}
+            <div style="margin-top:25px;text-align:center;">
+                <h3>Merging Complete</h3>
+
+                <a href="{{ download_url }}"
+                   download="merged.pdf"
+                   class="download-btn">
+                   Download Merged PDF
+                </a>
+            </div>
+        {% endif %}
+    </section>
+
+    <!-- FEATURES -->
+    <section class="tool-section" aria-labelledby="features">
+        <h2 id="features">Why Use DocuLab’s
